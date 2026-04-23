@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>WE Link | Enterprise Analyzer</title>
+    <style>
+        :root {
+            --bg: #FFFFFF; --card: #F5F5F7; --text-p: #000000; --text-s: #86868B;
+            --border: #D2D2D7; --accent: #000000; --viable: #1DBC60; --error: #E30000;
+            --disabled: #E5E5EA; --glass: rgba(255, 255, 255, 0.8);
+        }
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; }
+        body { background-color: var(--bg); color: var(--text-p); padding-bottom: 160px; }
+        
+        .container { max-width: 650px; margin: 0 auto; padding: 24px; }
+        
+        /* Header Harmony */
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-top: 10px; }
+        .header-text h1 { font-size: 26px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; text-transform: uppercase; }
+        .header-text p { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--text-s); margin-top: 4px; }
+        .logo-placeholder { width: 80px; height: 80px; background: var(--card); border: 1.5px dashed var(--border); border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; background-size: contain; background-position: center; background-repeat: no-repeat; flex-shrink: 0; margin-left: 16px; }
+        .logo-placeholder span { font-size: 8px; font-weight: 700; color: var(--text-s); text-align: center; text-transform: uppercase; padding: 5px; }
+        
+        /* Typography & Layout */
+        .section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-s); margin-bottom: 16px; margin-top: 35px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .card { background: var(--card); border-radius: 24px; padding: 28px; margin-bottom: 24px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .input-group { margin-bottom: 24px; }
+        .input-group:last-child { margin-bottom: 0; }
+        label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-s); margin-bottom: 8px; }
+        
+        input, select { 
+            width: 100%; background: transparent; border: none; border-bottom: 2px solid var(--border); 
+            font-size: 19px; font-weight: 600; padding: 8px 0; color: var(--text-p); outline: none; 
+            border-radius: 0; -webkit-appearance: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--accent); }
+
+        /* Margin Hero Display */
+        .margin-hero { text-align: center; padding: 40px 20px; border-radius: 30px; transition: 0.5s; }
+        .margin-label { font-size: 13px; font-weight: 700; color: var(--text-s); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; display: block; }
+        .margin-value { font-size: 110px; font-weight: 900; letter-spacing: -6px; line-height: 1; color: var(--disabled); transition: 0.5s; }
+        .is-viable .margin-value { color: var(--viable); }
+        
+        /* Pro Results */
+        .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .res-item { padding: 18px; background: #FFF; border-radius: 18px; border: 1px solid var(--border); }
+        .res-label { font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--text-s); margin-bottom: 6px; }
+        .res-val { font-size: 17px; font-weight: 800; color: var(--accent); }
+        .res-highlight { background: var(--accent); color: #FFF; border-color: var(--accent); }
+        .res-highlight .res-label { color: rgba(255,255,255,0.7); }
+        .res-highlight .res-val { color: #FFF; }
+
+        /* Footer & Actions */
+        .verdict-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 20px; background: var(--glass); backdrop-filter: blur(20px); border-top: 1px solid var(--border); z-index: 1000; display: flex; gap: 12px; }
+        .btn { flex: 1; padding: 18px; border-radius: 16px; border: none; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: white; transition: 0.3s; background: var(--disabled); cursor: pointer; }
+        .btn.viable { background: var(--viable); box-shadow: 0 10px 20px rgba(29, 188, 96, 0.2); }
+        .btn.inviable { background: var(--error); }
+
+        footer { text-align: center; padding: 60px 24px; opacity: 0.4; font-size: 11px; font-weight: 600; line-height: 1.6; letter-spacing: 0.5px; color: var(--text-s); }
+        .footer-text { display: inline-block; max-width: 100%; white-space: normal; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-text">
+            <h1>WE Link Business Hub</h1>
+            <p>Profit Analyzer</p>
+        </div>
+        <div class="logo-placeholder" id="logoBox" onclick="document.getElementById('logoInput').click()">
+            <span id="logoText">Logo WE Link</span>
+        </div>
+        <input type="file" id="logoInput" style="display: none;" accept="image/*" onchange="handleLogo(event)">
+    </header>
+
+    <div class="section-title">1. Conocimiento</div>
+    <div class="card">
+        <div class="grid-2">
+            <div class="input-group">
+                <label>Fecha de Evaluación</label>
+                <input type="date" id="fecha" value="2026-04-21">
+            </div>
+            <div class="input-group">
+                <label>Usuario (Asesor Comercial)</label>
+                <input type="text" id="usuario" placeholder="Nombre completo">
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Nombre Dueño del Predio</label>
+            <input type="text" id="dueno" placeholder="">
+        </div>
+        <div class="grid-2">
+            <div class="input-group"><label>Dirección del Inmueble</label><input type="text" id="direccion"></div>
+            <div class="input-group"><label>Número de Contacto</label><input type="tel" id="tel"></div>
+        </div>
+    </div>
+
+    <div class="section-title">2. Estructura Financiera</div>
+    <div class="card">
+        <div class="grid-2">
+            <div class="input-group"><label>Área Total (m²)</label><input type="number" id="area_total"></div>
+            <div class="input-group"><label>Área Construida (m²)</label><input type="number" id="area_const" oninput="runCalc()"></div>
+        </div>
+        <div class="input-group" style="margin-top: 20px;">
+            <label>Valor del Canon Mensual</label>
+            <input type="tel" id="canon" oninput="formatCurrency(this)">
+        </div>
+        <div class="input-group" style="margin-top: 20px;">
+            <label>Estrato del Predio (Matriz WE Link)</label>
+            <select id="estrato" onchange="runCalc()">
+                <option value="0" selected disabled></option>
+                <option value="6">Estrato 6 ($80.000)</option>
+                <option value="5">Estrato 5 ($65.000)</option>
+                <option value="4">Estrato 4 ($50.000)</option>
+                <option value="3">Estrato 3 ($20.000)</option>
+                <option value="2">Estrato 2 ($15.000)</option>
+                <option value="1">Estrato 1 ($10.000)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="margin-hero" id="marginBox">
+        <span class="margin-label">Margen de Utilidad Neta</span>
+        <span class="margin-value" id="res-margin">0%</span>
+    </div>
+
+    <div class="section-title">3. Resultados Operativos</div>
+    <div class="res-grid">
+        <div class="res-item"><div class="res-label">Área Útil (55%)</div><div class="res-val" id="res-area-util">0 m²</div></div>
+        <div class="res-item"><div class="res-label">Unidades (20m²)</div><div class="res-val" id="res-unidades">0</div></div>
+        <div class="res-item"><div class="res-label">Total Ingresos / Mes</div><div class="res-val" id="res-ingresos">$ 0</div></div>
+        <div class="res-item"><div class="res-label">Otros Costos Op. (20%)</div><div class="res-val" id="res-otros-costos">$ 0</div></div>
+        <div class="res-item"><div class="res-label">Costos Fijos Totales</div><div class="res-val" id="res-costos-fijos">$ 0</div></div>
+        <div class="res-item res-highlight"><div class="res-label">Utilidad del Mes</div><div class="res-val" id="res-utilidad">$ 0</div></div>
+    </div>
+
+    <button class="btn viable" style="margin-top: 40px; background: #000;" onclick="saveToHistory()">Registrar Evaluación en Histórico</button>
+    <button class="btn" style="margin-top: 12px; background: var(--text-s);" onclick="exportHistory()">Descargar Histórico Excel (.CSV)</button>
+
+    <footer>
+        <span class="footer-text">Propiedad intelectual de INNVERTO S.A.S / NIT 901.672.258-4
+By - Edwin A. Palomino M. Cali Valle | Colombia 2026.</span>
+</div>
+    </footer>
+</div>
+
+<div class="verdict-bar">
+    <button id="mainBtn" class="btn">Complete la información financiera</button>
+</div>
+
+<script>
+    window.onload = () => {
+        const savedLogo = localStorage.getItem('welink_v_final_logo');
+        if(savedLogo) {
+            document.getElementById('logoBox').style.backgroundImage = `url(${savedLogo})`;
+            document.getElementById('logoText').style.display = 'none';
+        }
+    };
+
+    function handleLogo(e) {
+        const file = e.target.files[0];
+        if(file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const b64 = event.target.result;
+                localStorage.setItem('welink_v_final_logo', b64);
+                document.getElementById('logoBox').style.backgroundImage = `url(${b64})`;
+                document.getElementById('logoText').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function formatCurrency(el) {
+        let val = el.value.replace(/\D/g, "");
+        if(val === "") { el.value = ""; runCalc(); return; }
+        el.value = "$ " + Number(val).toLocaleString('es-CO');
+        runCalc();
+    }
+
+    function getNum(id) {
+        let el = document.getElementById(id);
+        return parseFloat(el.value.replace(/\D/g, "")) || 0;
+    }
+
+    const matrizPrecios = {"1":10000, "2":15000, "3":20000, "4":50000, "5":65000, "6":80000};
+
+    function runCalc() {
+        const areaConst = getNum('area_const');
+        const canon = getNum('canon');
+        const estrato = document.getElementById('estrato').value;
+
+        const btn = document.getElementById('mainBtn');
+        const marginBox = document.getElementById('marginBox');
+        const marginEl = document.getElementById('res-margin');
+        const fmt = (v) => "$ " + Math.round(v).toLocaleString('es-CO');
+
+        if (areaConst === 0 || canon === 0 || estrato === "0") {
+            marginEl.innerText = "0%";
+            return;
+        }
+
+        const areaUtil = areaConst * 0.55; 
+        const unidades = Math.floor(areaUtil / 20);
+        const ingresosTotales = areaUtil * matrizPrecios[estrato];
+        const otrosCostos = ingresosTotales * 0.20;
+        const costosFijosTotales = canon + otrosCostos;
+        const utilidad = ingresosTotales - costosFijosTotales;
+        const margen = ingresosTotales > 0 ? (utilidad / ingresosTotales) * 100 : 0;
+
+        document.getElementById('res-area-util').innerText = areaUtil.toFixed(1) + " m²";
+        document.getElementById('res-unidades').innerText = unidades;
+        document.getElementById('res-ingresos').innerText = fmt(ingresosTotales);
+        document.getElementById('res-otros-costos').innerText = fmt(otrosCostos);
+        document.getElementById('res-costos-fijos').innerText = fmt(costosFijosTotales);
+        document.getElementById('res-utilidad').innerText = fmt(utilidad);
+        marginEl.innerText = Math.round(margen) + "%";
+
+        if (margen >= 25) {
+            btn.innerText = "✅ PROYECTO VIABLE";
+            btn.className = "btn viable";
+            marginBox.className = "margin-hero is-viable";
+        } else {
+            btn.innerText = "❌ INVIABLE (MARGEN BAJO)";
+            btn.className = "btn inviable";
+            marginBox.className = "margin-hero";
+        }
+    }
+
+    function saveToHistory() {
+        const data = {
+            fecha: document.getElementById('fecha').value,
+            usuario: document.getElementById('usuario').value,
+            direccion: document.getElementById('direccion').value,
+            margen: document.getElementById('res-margin').innerText,
+            utilidad: document.getElementById('res-utilidad').innerText
+        };
+        if(!data.direccion || data.margen === "0%") { alert("Diligencie la información antes de registrar."); return; }
+        
+        let history = JSON.parse(localStorage.getItem('welink_history') || "[]");
+        history.push(data);
+        localStorage.setItem('welink_history', JSON.stringify(history));
+        alert("Evaluación registrada exitosamente.");
+    }
+
+    function exportHistory() {
+        let history = JSON.parse(localStorage.getItem('welink_history') || "[]");
+        if(history.length === 0) { alert("No hay datos para exportar."); return; }
+        
+        let csv = "Fecha,Usuario,Direccion,Margen,Utilidad\n";
+        history.forEach(row => {
+            csv += `${row.fecha},${row.usuario},${row.direccion},${row.margen},"${row.utilidad}"\n`;
+        });
+        
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Historico_WE_Link.csv";
+        link.click();
+    }
+</script>
+</body>
+</html>
